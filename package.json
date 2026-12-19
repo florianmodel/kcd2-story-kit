@@ -1,0 +1,25 @@
+{
+  "name": "kcd2-story-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone story quest authoring tools for Kingdom Come: Deliverance II",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "kit": "node --env-file-if-exists=.env kit/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"kit/**/*.test.ts\" \"kit/**/*.test.mjs\"",
+    "check": "npm run typecheck && npm test && npm run kit -- check"
+  },
+  "dependencies": {
+    "saxes": "^6.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "fengari": "^0.1.5",
+    "typescript": "^5.8.0"
+  }
+}

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Name="brambora">
+  <Skald>
+    <Module Name="{module}">
+      <Ports>
+        <Port Name="begindelivery" Direction="In" Type="trigger" />
+        <Port Name="acceptdelivery" Direction="In" Type="trigger" />
+        <Port Name="rejectdelivery" Direction="In" Type="trigger" />
+        <Port Name="onaccept" Direction="Out" Type="trigger" />
+        <Port Name="onreject" Direction="Out" Type="trigger" />
+        <Port Name="deliveryresult" Direction="Out" Type="DeliveryResult" />
+      </Ports>
+      <Nodes>
+        {descriptor}
+        <MakeArray Name="makearray_descriptors" PositionY="220" PositionX="1400" TypeT="wh::entitymodule::ItemDescriptors">
+          <Edge From="requested.ItemDescriptor" To="A" />
+        </MakeArray>
+        <MakeArray Name="makearray_filters" PositionY="370" PositionX="1400" TypeT="wh::entitymodule::ItemDescriptors">
+          <Edge From="requested.ItemDescriptor" To="A" />
+        </MakeArray>
+        <MakeArray Name="makearray_labels" PositionY="490" PositionX="1360" TypeT="wh::framework::LocalizedStrings">
+          <Constant Name="A" Value="{label}" />
+        </MakeArray>
+        <ObjectProperties Name="isoulproperties_npc" PositionY="640" PositionX="1290" DeclaringType="wh::rpgmodule::I_Soul">
+          <Asset Name="I_Soul" Alias="{actor}" />
+        </ObjectProperties>
+        <Function Name="createitemdelivery1" PositionY="220" PositionX="1810" MethodName="wh::entitymodule::CreateItemDelivery" DeclaringType="wh::entitymodule">
+          <Edge From="isoulproperties_npc.Inventory" To="DeliveryInventory" />
+          <Edge From="makearray_labels.Array" To="Labels" />
+          <Edge From="makearray_descriptors.Array" To="DeliveryDescriptors" />
+          <Edge From="makearray_filters.Array" To="PlayerInventoryFilters" />
+        </Function>
+        <ItemDeliveryHandler Name="itemdeliveryhandler1" PositionY="-90" PositionX="2210">
+          <Edge From="createitemdelivery1.ItemDelivery" To="ItemDelivery" />
+          <Edge From="begindelivery" To="BeginDelivery" />
+          <Edge From="acceptdelivery" To="AcceptDelivery" />
+          <Edge From="rejectdelivery" To="RejectDelivery" />
+        </ItemDeliveryHandler>
+        <Output Name="Output">
+          <Edge From="itemdeliveryhandler1.DeliveryResult" To="deliveryresult" />
+          <Edge From="itemdeliveryhandler1.OnAccept" To="onaccept" />
+          <Edge From="itemdeliveryhandler1.OnReject" To="onreject" />
+        </Output>
+      </Nodes>
+      <Text Text="{kind}" />
+    </Module>
+  </Skald>
+</Database>
